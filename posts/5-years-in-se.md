@@ -157,7 +157,9 @@ My company - until then focused almost exclusively on Java backend development a
 With me as its head.
 
 They immediately posted job openings for two senior data engineers and asked me to design and launch a trainee program for juniors as well, so we could start building the team right away.
-Now, to be fair, becoming “Head of Data Engineering” isn’t exactly difficult when you’re the only data engineer in the company. But titles aside, it very clearly marked the beginning of a new chapter and I gladly took that chance...
+Now, to be fair, becoming “Head of Data Engineering” isn’t exactly difficult when you’re the only data engineer in the company (☘️). But titles aside, it very clearly marked the beginning of a new chapter and I gladly took that chance...
+
+By the end of year 5, I was leading a small data engineering team of five. Around the same time, my contract with the client who had tried to poach me came to an end, and I needed a new project. Luckily, that engagement had given me some valuable leadership experience - most notably working with a nearshore team (☘️) - which helped me land another exciting role as a "Data Architect" at a new client with similar needs.
 
 
 # Takeaway

@@ -2,6 +2,8 @@
 |------------|-----------------|
 | 05.02.2026 | Everyone        |
 
+_Obviously, much has changed since I wrote this article. Most noteably the capabilities of A.I. have improved faster than most people ever imagined. So keep this in mind as you read it. Yet, I think much of it still holds up, so it might be still worth reading. For example I thankfully still have a job and wasn't replaced by A.I. And while our Jobs have been transormed by A.I. drastically we still successfully hire new Junior Devs at my company_
+
 # Has AI made Junior Developers obsolete?
 It took some time, but by now there is little serious debate about AI replacing senior engineers anytime soon. A number of companies tried - and failed spectacularly. The limitations of AI and its rapidly flattening learning curve have become increasingly clear. Most of us have quietly canceled our plumbing or bricklaying bootcamps.
 

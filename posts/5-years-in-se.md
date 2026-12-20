@@ -115,7 +115,7 @@ I would deepen - and later confirm - this realization a year later, when I had t
 ## Year 4: Tech Lead
 After the disappointing project at the bank, I joined a new project at an engine manufacturing company. It started out promising: my first exposure to Databricks, plenty of modern, machine-learning-driven topics, and a healthy amount of responsibility, ownership, and freedom to make my own choices.
 
-I also had something new: a technically very strong manager who became a mentor to me for a while.
+I also had something new: a technically very strong manager who became a mentor to me for a while (☘️).
 Looking back, that’s probably another thing I did right in my career so far - recognizing when someone is better at something than I am, regardless of age, title, or seniority, and learning from them.
 
 The software engineering world has no shortage of big egos. I’ve met many people who are so busy proving how great they are - and how much worse everyone else’s solutions are - that they stop learning altogether. In my experience, that mindset is one of the biggest growth killers there is.
@@ -134,7 +134,7 @@ I told them about my coaching and teaching initiatives, about my very first cust
 
 It worked. Only three and a half years into my professional career, I landed my first Tech Lead position.
 
-Thankfully, this project turned out to be amazing. I loved my team, and the problems we were working on were genuinely interesting.
+Thankfully, this project turned out to be amazing (☘️). I loved my team, and the problems we were working on were genuinely interesting.
 It was a lot of work and pressure - probably a mix of having a lead role combined with the general consultancy work ethic.
 I worked a ton. I learned a ton. And because I enjoyed it so much, I didn’t mind - at least at first.
 
@@ -157,7 +157,9 @@ My company - until then focused almost exclusively on Java backend development a
 With me as its head.
 
 They immediately posted job openings for two senior data engineers and asked me to design and launch a trainee program for juniors as well, so we could start building the team right away.
-Now, to be fair, becoming “Head of Data Engineering” isn’t exactly difficult when you’re the only data engineer in the company. But titles aside, it very clearly marked the beginning of a new chapter and I gladly took that chance...
+Now, to be fair, becoming “Head of Data Engineering” isn’t exactly difficult when you’re the only data engineer in the company (☘️). But titles aside, it very clearly marked the beginning of a new chapter and I gladly took that chance...
+
+By the end of year 5, I was leading a small data engineering team of five. Earlier that year, my contract with the client who had tried to poach me came to an end, and I needed a new project. Luckily, that engagement had given me some valuable leadership experience - most notably working with a nearshore team - which was a critical factor for landing another exciting role as a "Data Architect" at a new client with similar needs (☘️). Another Role I had never held before and I was excited to learn more about...
 
 
 # Takeaway

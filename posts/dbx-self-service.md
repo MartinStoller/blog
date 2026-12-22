@@ -7,7 +7,9 @@ Databricks is used by a wide range of people with very different goals and techn
 
 Under the hood, Genie Code runs on the same kind of frontier models you probably use elsewhere, too. What sets it apart is not the model, but everything the platform gives it: tools, permissions and, above all, context. A coding agent in your IDE knows your application. Genie Code knows your business. It sees your tables and their lineage, your Unity Catalog metadata and permissions, your jobs, pipelines and their logs. In many companies, Databricks is where the data of almost every department ends up, and since the platform now also hosts applications (Databricks Apps) and operational databases (Lakebase), more and more of the software built on top of that data lives there, too. Genie Code can see all of it.
 
-For an experienced engineer, this is convenient: in most other environments, you would spend a lot of effort collecting the right context and connecting your agent to half a dozen systems. For a non-technical person, it is a game changer. Knowing which context an agent needs to make good decisions is exactly the skill they usually lack, and on Databricks, the platform supplies it. A product owner without any engineering background can now go from an idea to a working pipeline and web app in an afternoon. And few engineering platforms have as many non-technical users as Databricks: analysts, controllers, product owners, managers. Put these together, and something that was hard to imagine only a few years ago suddenly becomes realistic on a large scale: business teams building their own data products and applications instead of waiting for a central engineering team. In this article, I call this *business-led development*.
+For an experienced engineer, this is convenient: in most other environments, you would spend a lot of effort collecting the right context and connecting your agent to half a dozen systems. For a non-technical person, it is a game changer. Knowing which context an agent needs to make good decisions is exactly the skill they usually lack, and on Databricks, the platform supplies it. This makes something possible that was hard to imagine only a few years ago: business teams building their own data products and applications instead of waiting for a central engineering team. In this article, I call this *business-led development*. 
+
+The idea is worth considering on any platform, but Databricks makes it especially interesting: not only because of the powerful context it provides, but also because few engineering platforms have as many non-technical users. Analysts, controllers, product owners and managers already work there every day.
 
 But context only solves half of the problem. It helps the agent produce good results. It doesn't help a non-technical person judge whether those results are correct, secure and ready for production. That judgment still requires engineering expertise, and so does everything around it: running and monitoring the platform, governing access, optimizing workloads and advising the teams that build on it. 
 
@@ -25,13 +27,9 @@ So the interesting question for us engineers is: how do we build an environment 
 
 This is not a story about AI replacing engineers. It is a story about engineers changing what they build. Our most valuable output is less and less the pipelines we build ourselves, and more and more the environment in which others can build safely. That means permissions that make the right thing easy and the dangerous thing impossible, dev and prod environments that separate experimenting from operating, automated checks that catch what a non-engineer would never think to check, and a release process light enough that people actually use it. Platform teams call this a *paved road*: the easiest way to get something done should also be the right way.
 
-Building that road is harder than it sounds, because "non-technical" is not one group. A manager who never wants to see a line of code, an analyst who writes SQL all day and a data scientist who is unfamiliar with Databricks all need different freedoms and different guardrails. And it's not only the people who differ, but also what they build. A pipeline that removes duplicates from a table, or a simple dashboard on public data, needs a different setup than an app with role-based access, transactional workflows and sensitive data. Some teams have a small budget and have to watch every cost, while others build applications that need to be available around the clock. One set of rules for everyone would be too strict for some and too loose for others.
+This article is based on a real project in which we built such a paved road for multiple non technical teams on a large enterprise Databricks platform, and I will be honest about where it held up and where it didn't. 
 
-This article is not a list of theoretical best practices. It is based on a real project in which we built such a paved road for multiple non technical teams on a large enterprise Databricks platform, and I will be honest about where it held up and where it didn't. 
-
-**_Long story short: AI makes business-led development possible, with non-technical teams building their own software, and Databricks is a particularly good place for it: the platform hosts everything from the data to the application, which gives its AI assistant the context of your entire business. But engineers are not obsolete. Someone still has to judge what gets built and keep the shared platform secure and maintainable. Based on a real project, this article covers what business-led development offers, where its risks and limits lie, and how to set it up, govern it, onboard teams and organize around it._**
-
-TODO: Some parts of this intro might already go too deep... doublecheck whether to move some of it in the respective chapters instead. Essentailly the Intro should simply state what the long story short part states with a bit more context and explanation.
+**_TL;DR: AI makes business-led development possible, with non-technical teams building their own software, and Databricks is a particularly good place for it: the platform hosts everything from the data to the application, which gives its AI assistant the context of your entire business. But engineers are not obsolete. Someone still has to judge what gets built and keep the shared platform secure and maintainable. Based on a real project, this article covers what business-led development offers, where its risks and limits lie, and how to set it up, govern it, onboard teams and organize around it._**
 
 
 ## Where We Started
@@ -55,7 +53,7 @@ Of course, a company like this also has technical departments:
 
 There were two workspaces:
 - **dev** served as both development and staging environment for the data engineering team. Nobody else really worked there.
-- **prod** was like most production environments: nobody was supposed to work in it actively. The one exception: a few teams could create and edit dashboards on top of production data for their own use. This was the only self-service that existed at this point.
+- **prod** was where everything the data engineers built actually ran: the pipelines, dashboards and apps that stakeholders across the company used every day. But like in most production environments, nobody was supposed to develop there. The one exception: a few teams could create and edit their own dashboards on top of production data. This was the only self-service that existed at this point.
 
 Each department had its own dev and prod catalog in Unity Catalog, and its own compute resources. Separate compute let us trace DBU costs back to each department and bill it for the costs its use cases caused.
 
@@ -65,7 +63,7 @@ Code reached the workspaces through a variant of Gitflow: merges into a `develop
 
 Apart from personal workspaces for experiments, data engineers were the only people writing code on the platform. The rule was simple: if you were not a data engineer and wanted something built on Databricks, you opened a ticket for the data engineering team, got in a pretty long line and waited until they built it for you.
 
-**_Long story short: a large and growing number of stakeholders, most of them non-technical, were waiting for a very small team of data engineers to build, deploy, maintain and monitor their apps, dashboards and data products._**
+**_TL;DR: a large and growing number of stakeholders, most of them non-technical, were waiting for a very small team of data engineers to build, deploy, maintain and monitor their apps, dashboards and data products._**
 
 
 ## The Promise and the Risks of Business-Led Development
@@ -73,7 +71,7 @@ For a long time, the main way to keep up with growing demand on a data platform 
 
 In 2019, Zhamak Dehghani proposed a different approach: the *data mesh*. Instead of one central team owning all data, each business domain owns the data it produces and offers it to the rest of the company as a product, with a clear owner, documentation and quality guarantees. A central platform team provides the infrastructure as a *self-serve data platform*, so the domains don't have to build it themselves. And governance is *federated*: the rules are agreed on centrally, but enforced automatically by the platform instead of by a central team that reviews everything.
 
-Data mesh spreads the work across the company, but it doesn't remove the need for engineers. Each domain needs its own people who can build and run data products, so you still have to hire more engineers as the platform grows. These engineers first have to learn the business of their domain. Many smaller departments don't have enough work to justify a data engineer of their own. And the handoff between the people who know the business and the people who build doesn't disappear. It just gets shorter. Our company, by the way, had the data mesh structure on paper, with a catalog for each department, but not the people: one central team still built everything.
+Data mesh spreads the work across the company, but it doesn't remove the need for engineers. Each domain needs its own people who can build and run data products, so you still have to hire more engineers as the platform grows. These engineers first have to learn the business of their domain. Many smaller departments don't have enough work to justify a data engineer of their own. And the handoff between the people who know the business and the people who build gets shorter, but doesn't disappear. Our company, by the way, had the data mesh structure on paper, with a catalog for each department, but not the people: one central team still built everything.
 
 Data mesh's self-serve data platform already aims at the kind of independence this article is about: domain teams building and running their own data products without depending on a central team. But the approach in this article goes further. In the introduction, I called it *business-led development*: business teams building their own solutions with AI, on a platform governed by engineers. It is the opposite of the IT-led development from the previous chapter, where every request went through the data engineering team. And it goes beyond data mesh in three ways:
 - **Who builds.** In data mesh, the people using the self-serve platform are still developers or engineers. In business-led development, the builder can be someone who has never written a line of code.
@@ -126,6 +124,8 @@ That is a lot of freedom inside a small, safe box. And it worked: over time, non
 <!-- TODO: transition to step 2 -->
 
 ## Building the Guardrails
+Building the paved road from the introduction is harder than it sounds, because "non-technical" is not one group. A manager who never wants to see a line of code, an analyst who writes SQL all day and a data scientist who is unfamiliar with Databricks all need different freedoms and different guardrails. And it's not only the people who differ, but also what they build. A pipeline that removes duplicates from a table, or a simple dashboard on public data, needs a different setup than an app with role-based access, transactional workflows and sensitive data. Some teams have a small budget and have to watch every cost, while others build applications that need to be available around the clock. One set of rules for everyone would be too strict for some and too loose for others.
+
 ### Permissions
 ### Separate Dev and Prod Environments
 ### Automated Checks and Controlled Releases
